@@ -4,7 +4,7 @@ Repo Decoder is a Node.js + Express application that analyzes a GitHub repositor
 
 **Features**
 - Fetches README content from any public GitHub repo
-- Detects technologies mentioned in the README
+- Detects technologies
 - Extracts uncommon or technical words
 - Shows definitions using a tooltip on hover
 
@@ -13,7 +13,7 @@ Repo Decoder is a Node.js + Express application that analyzes a GitHub repositor
 - The app retrieves the README using the GitHub API
 - The text is processed
 - Technologies and jargon words are identified
-- Hovering over a jargon word shows its definition
+- Hovering over a jargon word shows its definition using Dictionary API
 
 **Tech Stack**
 - Node.js
