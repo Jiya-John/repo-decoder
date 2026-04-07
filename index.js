@@ -1,0 +1,75 @@
+//import required modules
+import express from "express";
+import path from "path";
+import "dotenv/config";
+
+import github from "./components/github/api.js";
+import dictionary from "./components/dictionary/api.js";
+
+const __dirname = import.meta.dirname;
+
+//set up Express app
+const app = express();
+const port = process.env.PORT || 8888;
+
+//define important folders
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "pug");
+
+//setup public folder
+app.use(express.static(path.join(__dirname, "public")));
+app.use(express.urlencoded({ extended: true }));
+
+//PAGE ROUTES
+app.get("/", (request, response) => {
+  response.render("index", { title: "Repo Decoder" });
+});
+
+app.post("/scan", async (request, response) => {
+  const owner = request.body.owner;
+  const repo = request.body.repo;
+
+  try {
+    let readmeText = await github.getReadme(owner, repo);
+
+    //extract words
+    let words = readmeText
+      .replace(/[^a-zA-Z ]/g, " ")
+      .toLowerCase()
+      .split(/\s+/);
+
+    //filter common words
+    const commonWords = new Set([
+      "the","and","is","in","to","for","with","a","an","of","on","this","that",
+      "it","as","by","from","be","are","or","at","your","you","we","our"
+    ]);
+
+    let jargon = [...new Set(words.filter(w => w.length > 3 && !commonWords.has(w)))];
+
+    //get definitions
+    let definitions = await dictionary.getDefinitions(jargon);
+
+    //scan technologies
+    let technologies = github.extractTechnologies(readmeText);
+
+    response.render("result", {
+      title: "Scan Results",
+      owner,
+      repo,
+      readme: readmeText,
+      definitions,
+      technologies
+    });
+
+  } catch (err) {
+    response.render("index", {
+      title: "Repo Decoder",
+      error: "Could not fetch repository. Check owner/repo name."
+    });
+  }
+});
+
+//set up server listening
+app.listen(port, () => {
+  console.log(`Listening on http://localhost:${port}`);
+});

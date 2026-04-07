@@ -1,0 +1,21 @@
+{
+  "name": "repo_decoder",
+  "version": "1.0.0",
+  "description": "A GitHub repo decoder application",
+  "license": "ISC",
+  "author": "Jiya",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon ./index.js",
+    "ui": "browser-sync start --config bs-config.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "pug": "^3.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

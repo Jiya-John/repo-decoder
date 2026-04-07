@@ -1,0 +1,21 @@
+extends layout
+
+block main-content
+  h1.page-title Scan Results for #{owner}/#{repo}
+
+  h2 Technologies Detected
+  if technologies.length
+    ul
+      each t in technologies
+        li= t
+  else
+    p No technologies detected.
+
+  h2 README (Hover for definitions)
+  p
+    each word in readme.split(" ")
+      - const clean = word.toLowerCase().replace(/[^a-z]/g, "")
+      if definitions[clean]
+        span.word(data-definition=definitions[clean]) #{word} 
+      else
+        span #{word} 

@@ -1,0 +1,18 @@
+extends layout
+
+block main-content
+  h1.page-title Repo Decoder
+
+  if error
+    p.error #{error}
+
+  form(action="/scan" method="POST")
+    div
+      label Owner:
+      input(type="text" name="owner" required)
+
+    div
+      label Repository:
+      input(type="text" name="repo" required)
+
+    button(type="submit") Scan Repository
