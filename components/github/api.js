@@ -6,7 +6,8 @@ async function getReadme(owner, repo) {
 
   let result = await fetch(reqUrl, {
     headers: {
-      "Accept": "application/vnd.github.v3.raw"
+      "Accept": "application/vnd.github.v3.raw",
+      "Authorization": process.env.GITHUB_TOKEN ? `token ${process.env.GITHUB_TOKEN}` : ""
     }
   });
 
