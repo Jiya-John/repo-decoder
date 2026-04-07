@@ -1,6 +1,6 @@
 const githubBase = "https://api.github.com";
 
-//Function to retrieve README text
+//Function to retrieve README text. Owner and repo names passed as parameters.
 async function getReadme(owner, repo) {
   let reqUrl = `${githubBase}/repos/${owner}/${repo}/readme`;
 
@@ -17,11 +17,11 @@ async function getReadme(owner, repo) {
   return await result.text();
 }
 
-//Scan for technologies
+// function to extract technologies from text
 function extractTechnologies(text) {
   const techList = [
     "javascript","node","express","react","python","java","docker", "dotnet", "github", "firebase", "MAMP", "phpmyadmin",
-    "kubernetes","mongodb","mysql","api","rest","graphql","typescript", "html", "css", "aws", "php", "C", "C++"
+    "kubernetes","mongodb","mysql","api","graphql","typescript", "html", "css", "aws", "php", "C", "C++", "sql"
   ];
 
   let found = [];

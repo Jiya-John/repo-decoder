@@ -12,7 +12,6 @@ const __dirname = import.meta.dirname;
 const app = express();
 const port = process.env.PORT || 8888;
 
-//define important folders
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "pug");
 
@@ -34,9 +33,9 @@ app.post("/scan", async (request, response) => {
 
     //extract words
     let words = readmeText
-      .replace(/[^a-zA-Z ]/g, " ")
-      .toLowerCase()
-      .split(/\s+/);
+      .replace(/[^a-zA-Z ]/g, " ") //replave non alphabetic characters with space
+      .toLowerCase() // convert to lowercase
+      .split(/\s+/); // split by space
 
     //filter common words
     const commonWords = new Set([
@@ -44,16 +43,17 @@ app.post("/scan", async (request, response) => {
       "it","as","by","from","be","are","or","at","your","you","we","our"
     ]);
 
+    // get jargon words - creating a set with unique words that has more than 3 chars and in not in commonWords.
     let jargon = [...new Set(words.filter(w => w.length > 3 && !commonWords.has(w)))];
 
-    //get definitions
+    //get definitions from dictionary api
     let definitions = await dictionary.getDefinitions(jargon);
 
-    //scan technologies
+    //scan technologies from github api.js
     let technologies = github.extractTechnologies(readmeText);
 
     response.render("result", {
-      title: "Scan Results",
+      title: "Repo Scan Results",
       owner,
       repo,
       readme: readmeText,

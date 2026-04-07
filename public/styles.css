@@ -1,3 +1,4 @@
+/* css variables for basic styling */
 :root {
   --primary-color: #4f46e5;
   --primary-hover: #4338ca;
@@ -9,6 +10,8 @@
   --error-color: #ef4444;
   --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
 }
+
+/* MAIN STYLING */
 
 * {
   box-sizing: border-box;
@@ -54,6 +57,7 @@ a:hover {
   color: var(--primary-hover);
 }
 
+/* HEADER STYLING */
 #header {
   background: var(--card-bg);
   border-bottom: 1px solid var(--border-color);
@@ -73,12 +77,14 @@ a:hover {
   align-items: center;
 }
 
+/* SITE NAME STYLING */
 #site-name a {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--text-main);
 }
 
+/* FOOTER STYLING */
 #footer {
   text-align: center;
   padding: 2rem 0;
@@ -88,7 +94,7 @@ a:hover {
   margin-top: 3rem;
 }
 
-/* Home Page Form */
+/* Home Page Form  styling*/
 form {
   display: flex;
   flex-direction: column;
@@ -123,6 +129,7 @@ input[type="text"]:focus {
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
+/* button styling */
 button {
   background-color: var(--primary-color);
   color: white;
@@ -172,6 +179,7 @@ ul li {
   font-weight: 500;
 }
 
+/* Styling Jargon words */
 .word {
   color: var(--primary-color);
   font-weight: 500;
@@ -184,6 +192,7 @@ ul li {
   background-color: #eef2ff;
 }
 
+/*  tooltip styling */
 .tooltip {
   position: absolute;
   background: #1f2937;
