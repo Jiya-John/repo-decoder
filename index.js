@@ -31,6 +31,9 @@ app.post("/scan", async (request, response) => {
   try {
     let readmeText = await github.getReadme(owner, repo);
 
+    //scan technologies from github api.js
+    let technologies = github.extractTechnologies(readmeText);
+
     //extract words
     let words = readmeText
       .replace(/[^a-zA-Z ]/g, " ") //replave non alphabetic characters with space
@@ -44,13 +47,12 @@ app.post("/scan", async (request, response) => {
     ]);
 
     // get jargon words - creating a set with unique words that has more than 3 chars and in not in commonWords.
-    let jargon = [...new Set(words.filter(w => w.length > 3 && !commonWords.has(w)))];
+    let baseJargon = words.filter(w => w.length > 3 && !commonWords.has(w));
+    // merge the technologies into this list so that short tech words also get definitions.
+    let jargon = [...new Set([...baseJargon, ...technologies])];
 
     //get definitions from dictionary api
     let definitions = await dictionary.getDefinitions(jargon);
-
-    //scan technologies from github api.js
-    let technologies = github.extractTechnologies(readmeText);
 
     response.render("result", {
       title: "Repo Scan Results",

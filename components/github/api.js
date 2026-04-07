@@ -27,7 +27,10 @@ function extractTechnologies(text) {
   let found = [];
 
   techList.forEach(t => {
-    if (text.toLowerCase().includes(t)) {
+    // make the tech name safe for regex and match it as a whole word (case‑insensitive)
+    const escapedT = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`\\b${escapedT}\\b`, 'i');
+    if (regex.test(text)) {
       found.push(t);
     }
   });
